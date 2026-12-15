@@ -8,7 +8,10 @@ const KEY = "pf-a11y";
 
 function apply(s: Settings) {
   const h = document.documentElement;
+  // keep the reader's place when the text grows or shrinks
+  const ratio = h.scrollHeight > 0 ? window.scrollY / h.scrollHeight : 0;
   h.style.fontSize = `${s.size}%`;
+  requestAnimationFrame(() => window.scrollTo(0, ratio * document.documentElement.scrollHeight));
   h.classList.toggle("hc", s.hc);
   h.classList.toggle("calm", s.calm);
   h.classList.toggle("spacious", s.spacious);
@@ -98,6 +101,7 @@ export function A11yPanel() {
             <button onClick={() => { setOpen(false); btn.current?.focus(); }} className={big}>Close</button>
           </div>
           <div className="mt-3 space-y-2.5">
+            <button className={`${big} w-full bg-white text-ink`} onClick={() => { stopSpeaking(); setReading(false); update(DEFAULTS, "Settings reset"); }}>Reset to default</button>
             <div className={row}>
               <span className="font-semibold" id="ts">Text size: {s.size}%</span>
               <span className="flex gap-2" role="group" aria-labelledby="ts">
@@ -113,7 +117,6 @@ export function A11yPanel() {
               <button className={tog(s.calm)} aria-pressed={s.calm} onClick={() => update({ ...s, calm: !s.calm }, s.calm ? "Calm mode off" : "Calm mode on")}>{s.calm ? "On" : "Off"}</button></div>
             <div className={row}><span className="font-semibold">Read this page aloud</span>
               <button className={tog(reading)} aria-pressed={reading} onClick={readPage}>{reading ? "Stop" : "Read"}</button></div>
-            <button className={`${big} w-full bg-white text-ink`} onClick={() => { stopSpeaking(); setReading(false); update(DEFAULTS, "Settings reset"); }}>Reset to default</button>
           </div>
           <p role="status" aria-live="polite" className="mt-3 min-h-[1.5rem] text-sm text-ink-soft">{msg}</p>
           <p className="text-xs text-ink-muted">Saved on this device. Everything works with a screen reader and the keyboard too.</p>

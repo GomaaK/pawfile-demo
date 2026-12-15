@@ -87,6 +87,11 @@ html.hc :focus-visible { outline: 4px solid #00e5ff !important; outline-offset: 
 /* Big text must never push the page sideways */
 .grid > * { min-width: 0; }
 h1, h2, h3, h4, p, li, summary, a { overflow-wrap: anywhere; }
-button { white-space: nowrap; }
+button { white-space: normal; }
 .a11y-panel button { white-space: nowrap; }
 nav[aria-label="On this page"] a, nav[aria-label="On this page"] button { overflow-wrap: normal; }
+
+/* Taps must never trigger double-tap page zoom (iOS Safari, some Android browsers) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, summary, [role="button"], input, select, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button, summary, .btn-primary, .btn-ghost { -webkit-user-select: none; user-select: none; }
