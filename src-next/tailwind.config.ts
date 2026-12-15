@@ -23,7 +23,7 @@ const config: Config = {
         ink: {
           DEFAULT: "#3D2B1F",
           soft: "#5A4536",
-          muted: "#8B7768",
+          muted: "#665444",
         },
       },
       fontFamily: {

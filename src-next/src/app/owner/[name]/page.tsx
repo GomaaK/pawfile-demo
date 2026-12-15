@@ -69,7 +69,7 @@ export default function OwnerPage({ params }: { params: { name: string } }) {
               <ol className="relative mt-8 space-y-6 border-l-2 border-brand-100 pl-6">
                 {owner.journey.map((j, i) => (
                   <li key={i} className="relative">
-                    <span className="absolute -left-[33px] top-1 grid h-6 w-6 place-items-center rounded-full bg-brand text-[10px] font-bold text-white shadow-warm">
+                    <span className="absolute -left-[33px] top-1 grid h-6 w-6 place-items-center rounded-full bg-brand-700 text-[10px] font-bold text-white shadow-warm">
                       {i + 1}
                     </span>
                     <div className="card p-5">

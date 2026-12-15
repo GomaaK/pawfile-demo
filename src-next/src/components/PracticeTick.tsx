@@ -20,12 +20,12 @@ export function PracticeTick({ id }: { id: string }) {
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-cream p-3">
       <div>
-        <div className="flex gap-1" aria-label="Last 7 days">
-          {week.map((d) => <span key={d} title={d} className={`h-2.5 w-6 rounded-full ${days.includes(d) ? "bg-emerald-500" : "bg-sand"}`} />)}
+        <div className="flex max-w-full gap-1" aria-hidden="true">
+          {week.map((d) => <span key={d} title={d} className={`h-2.5 w-4 shrink rounded-full ${days.includes(d) ? "bg-emerald-500" : "bg-sand"}`} />)}
         </div>
-        <div className="mt-1 text-xs text-ink-muted">{week.filter((d) => days.includes(d)).length} of the last 7 days · saved on this device</div>
+        <div className="mt-1 text-xs text-ink-muted" role="status">{week.filter((d) => days.includes(d)).length} of the last 7 days · saved on this device</div>
       </div>
-      <button onClick={toggle} className={`rounded-full px-4 py-2 text-sm font-bold transition ${done ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200" : "bg-brand text-white hover:bg-brand-600"}`}>
+      <button onClick={toggle} aria-pressed={done} className={`rounded-full px-4 py-2 text-sm font-bold transition ${done ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200" : "bg-brand-700 text-white hover:bg-brand-800"}`}>
         {done ? "✓ Practised today" : "We practised today"}
       </button>
     </div>

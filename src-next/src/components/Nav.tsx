@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { A11yPanel } from "./A11yPanel";
 
 const links = [
   { href: "/", label: "Home" },
@@ -14,14 +15,14 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-ink/5 bg-cream/80 backdrop-blur">
-      <div className="container-x flex h-16 items-center justify-between">
+      <div className="container-x flex min-h-[4rem] flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2">
         <Link href="/" className="flex items-center gap-2 font-bold text-ink">
           <span className="text-2xl" aria-hidden>
             🐾
           </span>
           <span className="text-lg tracking-tight">PawFile</span>
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -35,9 +36,12 @@ export function Nav() {
             Join the Pack
           </Link>
         </nav>
+        <div className="flex items-center gap-2">
+        <A11yPanel />
         <button
-          aria-label="Open menu"
-          className="md:hidden rounded-full p-2 text-ink hover:bg-sand"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          className="md:hidden grid min-h-[48px] min-w-[48px] place-items-center rounded-full text-ink hover:bg-sand"
           onClick={() => setOpen((v) => !v)}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -55,9 +59,10 @@ export function Nav() {
             )}
           </svg>
         </button>
+        </div>
       </div>
       {open && (
-        <div className="border-t border-ink/5 bg-cream md:hidden">
+        <nav aria-label="Mobile" className="border-t border-ink/5 bg-cream md:hidden">
           <div className="container-x flex flex-col py-2">
             {links.map((l) => (
               <Link
@@ -70,7 +75,7 @@ export function Nav() {
               </Link>
             ))}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

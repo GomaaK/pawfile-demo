@@ -163,7 +163,7 @@ export default function TrainerPage({ params }: { params: { name: string } }) {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a
                   href="mailto:hello@pawfile.app"
-                  className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-white shadow-warm transition hover:bg-brand-600"
+                  className="inline-flex items-center justify-center rounded-full bg-brand-700 px-7 py-3.5 text-base font-semibold text-white shadow-warm transition hover:bg-brand-600"
                 >
                   Book a call
                 </a>

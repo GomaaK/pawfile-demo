@@ -11,13 +11,13 @@ export function MediaCard({ m, skillName }: { m: MediaItem; skillName?: string }
     <article className="card overflow-hidden">
       {m.kind === "video" ? (
         play ? (
-          <video className="max-h-[70vh] w-full bg-black" src={file} poster={poster} controls autoPlay playsInline />
+          <video aria-label={m.title} className="max-h-[70vh] w-full bg-black" src={file} poster={poster} controls autoPlay playsInline />
         ) : (
           <button onClick={() => setPlay(true)} className="group relative block w-full bg-black" aria-label={`Play ${m.title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={poster} alt="" className="mx-auto max-h-[60vh] w-full object-cover opacity-90 transition group-hover:opacity-100" loading="lazy" />
             <span className="absolute inset-0 grid place-items-center">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/90 text-2xl text-brand shadow-warm transition group-hover:scale-105">▶</span>
+              <span aria-hidden className="grid h-16 w-16 place-items-center rounded-full bg-white/90 text-2xl text-brand-700 shadow-warm transition group-hover:scale-105">▶</span>
             </span>
             <span className="absolute bottom-3 right-3 rounded-md bg-black/70 px-2 py-0.5 text-xs font-semibold text-white">{mins(m.secs)}</span>
           </button>
@@ -36,9 +36,9 @@ export function MediaCard({ m, skillName }: { m: MediaItem; skillName?: string }
           {skillName && <span className="chip">{skillName}</span>}
         </div>
         <h3 className="mt-2 font-bold leading-snug">{m.title}</h3>
-        {m.kind === "audio" && <audio className="mt-3 w-full" controls preload="none" src={file} />}
+        {m.kind === "audio" && <audio aria-label={m.title} className="mt-3 w-full" controls preload="none" src={file} />}
         <details className="mt-3 group">
-          <summary className="cursor-pointer text-sm font-semibold text-brand-700">Key points</summary>
+          <summary className="min-h-[44px] cursor-pointer py-2 text-sm font-semibold text-brand-700">Key points (text version of this {m.kind === "video" ? "video" : "voice note"})</summary>
           <ul className="mt-2 space-y-1.5 text-sm text-ink-soft">
             {m.points.map((p) => (
               <li key={p} className="flex gap-2"><span className="text-brand">•</span><span>{p}</span></li>

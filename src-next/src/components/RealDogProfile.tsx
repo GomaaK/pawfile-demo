@@ -6,6 +6,7 @@ import { SectionNav } from "./SectionNav";
 import { SkillCard, statusStyle } from "./SkillCard";
 import { MediaLibrary } from "./MediaLibrary";
 import { asset, mins } from "./asset";
+import { ReadButton } from "./ReadButton";
 
 const GUIDE_ICON: Record<string, string> = { rules: "📌", exercise: "🏃", equipment: "🦮", health: "🩺" };
 
@@ -55,7 +56,7 @@ export function RealDogProfile({ dog, trainer }: { dog: Dog; trainer: Trainer | 
                 </div>
                 {trainer && (
                   <div className="mt-5 inline-flex items-center gap-3 rounded-2xl bg-white/70 px-4 py-3 ring-1 ring-ink/10 backdrop-blur">
-                    <span className="text-2xl">{trainer.emoji}</span>
+                    <span aria-hidden className="text-2xl">{trainer.emoji}</span>
                     <div className="text-sm">
                       <div className="font-semibold">Trained by {trainer.name}</div>
                       <Link href={`/trainer/${trainer.slug}/`} className="text-xs text-brand-700 hover:underline">See trainer profile →</Link>
@@ -75,16 +76,17 @@ export function RealDogProfile({ dog, trainer }: { dog: Dog; trainer: Trainer | 
       <SectionNav items={nav} />
 
       <div className="container-x pt-6">
-        <div className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-100">
+        <div className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-100" role="note">
           <b>Early draft.</b> Written from {trainer?.name ?? "the trainer"}’s recordings. She reviews it before it is final.
         </div>
       </div>
 
-      <section id="start" className="section scroll-mt-32">
+      <section id="start" className="section scroll-mt-40">
         <div className="container-x grid gap-6 lg:grid-cols-[1.2fr,1fr]">
           <Reveal>
-            <div className="card h-full p-6 sm:p-8">
+            <div id="rules" className="card h-full p-6 sm:p-8">
               <h2 className="h-section">{g("rules")?.title ?? "House rules"}</h2>
+              <ReadButton targetId="rules" label="house rules" />
               <div className="mt-4"><Prose text={g("rules")?.body ?? ""} /></div>
             </div>
           </Reveal>
@@ -102,14 +104,14 @@ export function RealDogProfile({ dog, trainer }: { dog: Dog; trainer: Trainer | 
               </ul>
               <div className="mt-6">
                 <div className="flex justify-between text-xs font-semibold text-ink-muted"><span>Programme progress</span><span>{pct}%</span></div>
-                <div className="bar mt-1"><span style={{ width: `${pct}%` }} /></div>
+                <div className="bar mt-1" role="progressbar" aria-label="Programme progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${pct}%` }} /></div>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section id="skills" className="section scroll-mt-32 bg-sand/40">
+      <section id="skills" className="section scroll-mt-40 bg-sand/40">
         <div className="container-x">
           <Reveal>
             <h2 className="h-section">Skills</h2>
@@ -125,7 +127,7 @@ export function RealDogProfile({ dog, trainer }: { dog: Dog; trainer: Trainer | 
         </div>
       </section>
 
-      <section id="media" className="section scroll-mt-32">
+      <section id="media" className="section scroll-mt-40">
         <div className="container-x">
           <Reveal>
             <h2 className="h-section">Videos &amp; voice notes</h2>
@@ -139,12 +141,13 @@ export function RealDogProfile({ dog, trainer }: { dog: Dog; trainer: Trainer | 
         const gd = g(slug);
         if (!gd) return null;
         return (
-          <section key={slug} id={slug} className={`section scroll-mt-32 ${i % 2 === 0 ? "bg-sand/40" : ""}`}>
+          <section key={slug} id={slug} className={`section scroll-mt-40 ${i % 2 === 0 ? "bg-sand/40" : ""}`}>
             <div className="container-x">
               <Reveal>
                 <div className="mx-auto max-w-3xl">
                   <h2 className="h-section"><span aria-hidden>{GUIDE_ICON[slug]} </span>{gd.title}</h2>
-                  <div className="card mt-6 p-6 sm:p-8"><Prose text={gd.body} /></div>
+                  <ReadButton targetId={`guide-${slug}`} label={gd.title} />
+                  <div id={`guide-${slug}`} className="card mt-6 p-6 sm:p-8"><Prose text={gd.body} /></div>
                 </div>
               </Reveal>
             </div>

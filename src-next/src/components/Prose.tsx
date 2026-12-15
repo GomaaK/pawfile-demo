@@ -34,5 +34,5 @@ export function Prose({ text }: { text: string }) {
     else if (ln.trim()) out.push(<p key={i} className="mt-3 first:mt-0">{inline(ln)}</p>);
   });
   flush();
-  return <div className="text-[15px] leading-relaxed text-ink-soft">{out}</div>;
+  return <div className="text-base leading-relaxed text-ink-soft">{out}</div>;
 }

@@ -19,7 +19,7 @@ export function Gallery({ items }: { items: Item[] }) {
             onClick={() => setActive(t)}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
               t === active
-                ? "bg-brand text-white shadow-warm"
+                ? "bg-brand-700 text-white shadow-warm"
                 : "bg-sand text-ink-soft hover:bg-brand-50 hover:text-brand-700"
             }`}
           >

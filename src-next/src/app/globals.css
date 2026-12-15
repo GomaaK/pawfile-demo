@@ -24,10 +24,10 @@ html, body {
     @apply hover:-translate-y-0.5 hover:shadow-warm;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-base font-semibold text-white shadow-warm transition hover:bg-brand-600 active:translate-y-px;
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand-700 px-6 py-3 text-base font-semibold text-white shadow-warm transition hover:bg-brand-800 active:translate-y-px;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full border border-ink/15 bg-white/70 px-6 py-3 text-base font-semibold text-ink transition hover:border-brand/40 hover:text-brand;
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full border border-ink/15 bg-white/70 px-6 py-3 text-base font-semibold text-ink transition hover:border-brand/40 hover:text-brand;
   }
   .chip {
     @apply inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700 ring-1 ring-brand-100;
@@ -55,3 +55,38 @@ html, body {
 .bar > span {
   @apply absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-brand-400 to-brand-600;
 }
+
+/* ---------- Accessibility ---------- */
+html { scroll-behavior: smooth; }
+.text-xs, .text-\[10px\], .text-\[11px\] { font-size: 0.875rem !important; line-height: 1.4 !important; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; border-radius: 6px; }
+.skip-link { position: absolute; left: 8px; top: -80px; z-index: 100; background: #3D2B1F; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+html.spacious body { letter-spacing: 0.03em; word-spacing: 0.12em; line-height: 1.75; }
+html.spacious p, html.spacious li { line-height: 1.8; }
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.calm [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+}
+/* High contrast: black, white and yellow */
+html.hc, html.hc body { background: #000 !important; color: #fff !important; }
+html.hc :where(*:not(img):not(video):not(svg):not(path)) { background: none !important; color: #fff !important; border-color: #fff !important; box-shadow: none !important; text-shadow: none !important; }
+html.hc header, html.hc nav[aria-label="On this page"], html.hc .a11y-panel { background: #000 !important; }
+html.hc .card, html.hc details, html.hc article, html.hc summary, html.hc .chip { border: 2px solid #fff !important; }
+html.hc a { color: #ffe14d !important; text-decoration: underline !important; }
+html.hc button, html.hc .btn-primary, html.hc .btn-ghost { background: #ffe14d !important; color: #000 !important; border: 2px solid #fff !important; }
+html.hc button *, html.hc .btn-primary *, html.hc .btn-ghost * { color: #000 !important; }
+html.hc a.btn-primary, html.hc a.btn-ghost { color: #000 !important; text-decoration: none !important; }
+html.hc .bar { border: 2px solid #fff !important; }
+html.hc .bar > span { background: #ffe14d !important; }
+html.hc [aria-current="true"], html.hc [aria-pressed="true"] { outline: 3px solid #00e5ff !important; }
+html.hc :focus-visible { outline: 4px solid #00e5ff !important; outline-offset: 3px; }
+
+/* Big text must never push the page sideways */
+.grid > * { min-width: 0; }
+h1, h2, h3, h4, p, li, summary, a { overflow-wrap: anywhere; }
+button { white-space: nowrap; }
+.a11y-panel button { white-space: nowrap; }
+nav[aria-label="On this page"] a, nav[aria-label="On this page"] button { overflow-wrap: normal; }

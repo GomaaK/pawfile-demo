@@ -97,7 +97,7 @@ export default function Home() {
                 <div className="card card-hover h-full p-6">
                   <div className="flex items-center justify-between">
                     <span className="text-4xl">{s.emoji}</span>
-                    <span className="text-sm font-bold text-brand">{s.n}</span>
+                    <span className="text-sm font-bold text-brand-700">{s.n}</span>
                   </div>
                   <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
                   <p className="mt-2 text-sm text-ink-soft">{s.body}</p>
@@ -191,7 +191,7 @@ export default function Home() {
               <div className="mt-8 flex justify-center">
                 <Link
                   href="/community"
-                  className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-white shadow-warm transition hover:bg-brand-600"
+                  className="inline-flex items-center justify-center rounded-full bg-brand-700 px-7 py-3.5 text-base font-semibold text-white shadow-warm transition hover:bg-brand-600"
                 >
                   Explore the Community →
                 </Link>

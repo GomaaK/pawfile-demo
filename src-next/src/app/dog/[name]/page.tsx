@@ -110,9 +110,10 @@ export default function DogPage({ params }: { params: { name: string } }) {
               </Reveal>
               <ol className="relative mt-10 space-y-6 border-l-2 border-brand-100 pl-6 sm:pl-8">
                 {dog.sessions.map((s, i) => (
-                  <Reveal key={i} delay={i * 50}>
-                    <li className="relative">
-                      <span className="absolute -left-[33px] top-2 grid h-6 w-6 place-items-center rounded-full bg-brand text-[10px] font-bold text-white shadow-warm sm:-left-[41px]">
+                  <li key={i} className="relative">
+                  <Reveal delay={i * 50}>
+                    <div>
+                      <span className="absolute -left-[33px] top-2 grid h-6 w-6 place-items-center rounded-full bg-brand-700 text-[10px] font-bold text-white shadow-warm sm:-left-[41px]">
                         {i + 1}
                       </span>
                       <div className="card p-6">
@@ -125,8 +126,9 @@ export default function DogPage({ params }: { params: { name: string } }) {
                         <div className="mt-1 text-sm font-medium text-ink-soft">Focus: {s.focus}</div>
                         <p className="mt-3 text-sm text-ink-soft">{s.notes}</p>
                       </div>
-                    </li>
+                    </div>
                   </Reveal>
+                  </li>
                 ))}
               </ol>
             </div>
@@ -161,7 +163,7 @@ export default function DogPage({ params }: { params: { name: string } }) {
                         </div>
                         <div className="col-span-3">
                           <div className="flex items-center gap-3">
-                            <Bar value={c.progress} />
+                            <Bar value={c.progress} label={`${c.name} progress`} />
                             <span className="w-9 text-right text-xs font-semibold text-ink-muted">{c.progress}%</span>
                           </div>
                         </div>
@@ -192,7 +194,7 @@ export default function DogPage({ params }: { params: { name: string } }) {
                       </div>
                       <p className="mt-2 text-sm text-ink-soft">{it.description}</p>
                       <div className="mt-4 flex items-center gap-3">
-                        <Bar value={it.progress} />
+                        <Bar value={it.progress} label={`${it.title} progress`} />
                         <span className="w-9 text-right text-xs font-semibold text-ink-muted">{it.progress}%</span>
                       </div>
                     </div>
@@ -212,8 +214,9 @@ export default function DogPage({ params }: { params: { name: string } }) {
               <div className="mt-8 overflow-hidden rounded-2xl bg-cream p-2 shadow-soft sm:p-4">
                 <ol className="grid gap-2 sm:grid-cols-2">
                   {(dog.routine ?? []).map((r, i) => (
-                    <Reveal key={i} delay={i * 30}>
-                      <li className="flex items-center gap-4 rounded-xl px-4 py-3 transition hover:bg-sand">
+                    <li key={i}>
+                    <Reveal delay={i * 30}>
+                      <div className="flex items-center gap-4 rounded-xl px-4 py-3 transition hover:bg-sand">
                         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-2xl">
                           {r.emoji}
                         </span>
@@ -221,8 +224,9 @@ export default function DogPage({ params }: { params: { name: string } }) {
                           <div className="font-semibold">{r.activity}</div>
                           <div className="text-xs text-ink-muted">{r.time}</div>
                         </div>
-                      </li>
+                      </div>
                     </Reveal>
+                    </li>
                   ))}
                 </ol>
               </div>
@@ -281,7 +285,7 @@ export default function DogPage({ params }: { params: { name: string } }) {
                     {(dog.report ?? []).map((sec, i) => (
                       <div key={sec.heading}>
                         <div className="flex items-center gap-3">
-                          <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-xs font-bold text-white">
+                          <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-700 text-xs font-bold text-white">
                             {i + 1}
                           </span>
                           <h3 className="text-lg font-bold">{sec.heading}</h3>
