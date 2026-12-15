@@ -44,6 +44,14 @@ export function A11yPanel() {
   const [reading, setReading] = useState(false);
   const [msg, setMsg] = useState("");
   const btn = useRef<HTMLButtonElement>(null);
+  const [top, setTop] = useState(72);
+  const toggle = () => {
+    if (!open) {
+      const h = document.querySelector("header");
+      setTop(Math.round((h?.getBoundingClientRect().bottom ?? 64) + 8));
+    }
+    setOpen((v) => !v);
+  };
 
   useEffect(() => {
     try {
@@ -82,12 +90,12 @@ export function A11yPanel() {
   const big = "min-h-[48px] min-w-[48px] rounded-full px-4 text-base font-bold ring-1 ring-ink/20 transition hover:bg-brand-50 disabled:opacity-40";
   const tog = (on: boolean) => `${big} ${on ? "bg-ink text-white hover:bg-ink" : "bg-white text-ink"}`;
   return (
-    <div className="relative">
+    <div>
       <button
         ref={btn}
         aria-expanded={open}
         aria-controls="a11y-panel"
-        onClick={() => setOpen((v) => !v)}
+        onClick={toggle}
         className="flex min-h-[48px] items-center gap-2 rounded-full bg-white px-4 text-base font-bold text-ink ring-1 ring-ink/20 hover:bg-brand-50"
       >
         <span aria-hidden className="text-lg">Aa</span>
@@ -95,7 +103,7 @@ export function A11yPanel() {
         <span className="sr-only sm:hidden">Display and reading options</span>
       </button>
       {open && (
-        <div id="a11y-panel" role="region" aria-label="Display and reading options" className="a11y-panel fixed inset-x-3 top-[4.5rem] z-50 max-h-[80vh] overflow-y-auto rounded-3xl bg-white p-4 shadow-warm ring-1 ring-ink/15 sm:absolute sm:inset-x-auto sm:right-0 sm:top-14 sm:w-[24rem]">
+        <div id="a11y-panel" role="region" aria-label="Display and reading options" style={{ top, maxHeight: `calc(100vh - ${top + 12}px)` }} className="a11y-panel fixed inset-x-3 z-50 overflow-y-auto overscroll-contain rounded-3xl bg-white p-4 shadow-warm ring-1 ring-ink/15 sm:left-auto sm:right-4 sm:w-[min(26rem,calc(100vw-2rem))]">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold">Display &amp; reading</h2>
             <button onClick={() => { setOpen(false); btn.current?.focus(); }} className={big}>Close</button>

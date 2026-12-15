@@ -22,7 +22,7 @@ export function Nav() {
           </span>
           <span className="text-lg tracking-tight">PawFile</span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -41,7 +41,7 @@ export function Nav() {
         <button
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="md:hidden grid min-h-[48px] min-w-[48px] place-items-center rounded-full text-ink hover:bg-sand"
+          className="xl:hidden grid min-h-[48px] min-w-[48px] place-items-center rounded-full text-ink hover:bg-sand"
           onClick={() => setOpen((v) => !v)}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -62,7 +62,7 @@ export function Nav() {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="border-t border-ink/5 bg-cream md:hidden">
+        <nav aria-label="Mobile" className="border-t border-ink/5 bg-cream xl:hidden">
           <div className="container-x flex flex-col py-2">
             {links.map((l) => (
               <Link
